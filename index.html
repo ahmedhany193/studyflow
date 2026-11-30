@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyFlow | Assignment Planner</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <span class="logo">Study<span>Flow</span></span>
+      <p>Your simple student assignment planner</p>
+    </header>
+
+    <section class="stats" aria-label="Task statistics">
+      <div class="stat"><small>Total</small><strong id="totalCount">0</strong></div>
+      <div class="stat"><small>Completed</small><strong id="doneCount">0</strong></div>
+      <div class="stat"><small>Pending</small><strong id="pendingCount">0</strong></div>
+    </section>
+
+    <main class="layout">
+      <section class="panel" aria-label="Create new assignment">
+        <h2>Add Assignment</h2>
+        <form id="taskForm" novalidate>
+          <label for="taskTitle">Assignment title</label>
+          <input id="taskTitle" name="title" type="text"
+                 placeholder="e.g. Software report" required>
+          <label for="taskSubject">Subject</label>
+          <input id="taskSubject" name="subject" type="text"
+                 placeholder="e.g. CSCI313" required>
+          <label for="taskDate">Due date</label>
+          <input id="taskDate" name="dueDate" type="date" required>
+          <p id="formMessage" class="message" role="status"></p>
+          <button class="primary" type="submit">Save Assignment</button>
+        </form>
+      </section>
+      <section class="panel" aria-label="Your assignments">
+        <h2>My Assignments</h2>
+        <div id="taskList" aria-live="polite"></div>
+      </section>
+    </main>
+    <footer>StudyFlow - CSCI313 Software Engineering</footer>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
