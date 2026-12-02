@@ -32,7 +32,7 @@ Issue -> feature branch -> code -> tests -> commit -> push -> PR -> review -> me
 
 ## Team
 - Ahmed: assignment form + validation
-- Shorouq: assignment list + styling
+- Shrouk: assignment list + styling
 - Omar: data storage + status change
 - Mariam: dashboard + integration + CI
 
