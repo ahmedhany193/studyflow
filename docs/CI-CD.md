@@ -1,0 +1,4 @@
+# Delivery pipeline · #29
+One workflow replaces ci.yml to enforce job order. PRs and pushes run npm test and JS syntax checks on Node 22. The test runner uses Node built-ins without an npm install. On main, the deploy job requires successful tests and the repository Actions variable PAGES_READY set to true. A manual Actions run on main supports initial activation. Never publish a feature branch. The artifact contains only the HTML, JS and CSS, including the public project config. SQL migrations are reviewed and applied separately in the team's Supabase project. A green CI run does not prove live SQL or browser behavior.
+
+Verification: inspect the test and deploy job results for the same SHA. On a disposable branch add a failing assertion, confirm no release, remove it and repeat. Never merge an intentional failure. A skipped deployment on main means setup is incomplete. See docs/Deployment.md after #30.
