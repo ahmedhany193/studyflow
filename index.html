@@ -13,6 +13,17 @@
       <p>Your simple student assignment planner</p>
     </header>
 
+    <p id="notice" role="status"></p>
+    <form class="panel" id="auth">
+      <h2>Student account</h2>
+      <label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+      <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="8" required>
+      <button class="primary">Sign in</button>
+      <button id="register" type="submit">Create account</button>
+    </form>
+    <div id="planner" hidden>
+    <p><span id="account"></span> <button id="logout">Sign out</button>
+    <button id="migrate">Copy Phase 1 tasks</button></p>
     <section class="stats" aria-label="Task statistics">
       <div class="stat"><small>Total</small><strong id="totalCount">0</strong></div>
       <div class="stat"><small>Completed</small><strong id="doneCount">0</strong></div>
@@ -40,8 +51,11 @@
         <div id="taskList" aria-live="polite"></div>
       </section>
     </main>
+    </div>
     <footer>StudyFlow - CSCI313 Software Engineering</footer>
   </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
+

@@ -1,17 +1,43 @@
-name: StudyFlow CI
-on:
-  push:
-  pull_request:
-
+name: StudyFlow CI and Pages
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
 jobs:
   tests:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Run JavaScript tests
-        run: npm test
+      - run: npm test
+      - name: Check JavaScript syntax
+        run: for file in js/*.js; do node --check "$file" || exit 1; done
+  deploy:
+    needs: tests
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PAGES_READY == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: studyflow-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check configuration and collect only public files
+        run: |
+          test -f js/config.js
+          if grep -Eq 'YOUR_PROJECT|REPLACE_ME|sb_secret_|service_role' js/config.js; then exit 1; fi
+          mkdir site
+          cp -R index.html js css site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: release
+        uses: actions/deploy-pages@v4
