@@ -1,0 +1,2 @@
+# Class diagram · #24
+[Domain and module model](Class-Diagram.svg). Each student owns zero or more subjects. Each assignment references one subject with the same owner. The assignment key is (owner_id, id). Dashed arrows show dependencies. The boxes summarize responsibilities implemented with plain objects and JS modules, not literal ES classes. Database constraints and RLS enforce ownership. The planner combines validation, the repository, filters, weekly calculations and versioned transfer.
