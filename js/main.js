@@ -4,19 +4,20 @@ import { projectUrl, publishableKey } from './config.js';
 import { database, parseLegacy } from './database.js';
 import { setTasks } from './storage.js';
 import { renderDashboard } from './dashboard.js';
-import { renderTaskList } from './task-list.js';
+import { planner } from './planner.js';
 
 const $ = id => document.getElementById(id);
 const message = text => { $('notice').textContent = text; };
 let db, current, generation = 0;
-function render(rows) {
+const ctx=planner(run,save);
+function render(rows,subjects) {
   setTasks(rows);
-  renderTaskList();
+  ctx.render(rows,subjects);
   renderDashboard();
 }
 async function load(connection) {
-  const rows = await connection.list();
-  if (connection === db) render(rows);
+  const [rows,subjects] = await Promise.all([connection.list(),connection.subjects()]);
+  if (connection === db) { render(rows,subjects); ctx.ready=true; }
 }
 function sessionChanged(session) {
   const id = session?.user.id ?? null;
@@ -29,6 +30,7 @@ function sessionChanged(session) {
   $('planner').hidden = !id;
   $('auth').hidden = !!id;
   $('account').textContent = session?.user.email ?? '';
+  for (const clear of ctx.clear) clear();
   render([]);
   message('');
   if (id) {
@@ -51,10 +53,11 @@ async function run(work) {
 }
 async function save(write) {
   const connection = db;
+  if (!connection) throw Error('Please sign in.');
   const result = await write(connection);
   if (connection !== db) return;
   try { await load(connection); }
-  catch { throw Error('Write succeeded. Reload to refresh before retrying.'); }
+  catch { ctx.ready=false; throw Error('Write succeeded. Reload to refresh before retrying.'); }
   return result;
 }
 let client;
@@ -81,7 +84,7 @@ $('logout').onclick = ()=>run(async()=>{
   const {error} = await client.auth.signOut({scope:'local'});
   if (error) throw error;
 });
-setupForm(run, save);
+setupForm(ctx);
 setupTaskStatus(run, save);
 $('migrate').onclick = ()=>run(async()=>{
   const items = parseLegacy(localStorage.getItem('studyflow_tasks_v1'));

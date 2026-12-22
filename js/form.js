@@ -1,14 +1,15 @@
-import { validateTask } from './validation.js';
-export function setupForm(run, save) {
-document.getElementById('taskForm').onsubmit = event => {
-  event.preventDefault();
-  run(async()=>{
-    const result = validateTask(Object.fromEntries(new FormData(event.target)));
-    if (!result.ok) throw Error(result.error);
-    const row = {...result.value,id:crypto.randomUUID(),completed:false};
-    await save(connection=>connection.insert([row]));
-    event.target.reset();
-    return 'Assignment saved.';
-  });
-};
+import {buildTask} from './edit-delete.js';
+export function setupForm(ctx) {
+  const {form,run,save}=ctx;
+  form.onsubmit=event=>{
+    event.preventDefault();
+    run(async()=>{
+      const fields=Object.fromEntries(new FormData(form));
+      const extras=Object.assign({},...ctx.extra.map(fn=>fn(fields)));
+      const item=buildTask(fields,ctx.editId??crypto.randomUUID(),extras);
+      await save(conn=>conn.rpc('save_assignment',{item,editing:ctx.editId!==null}));
+      form.reset();
+      return 'Assignment saved.';
+    });
+  };
 }

@@ -22,6 +22,19 @@ async function checked(query) {
 export function database(client, owner) {
   const mine = () => client.from('assignments');
   return {
+    rpc(name,args) { return checked(client.rpc(name,args)); },
+    async subjects() {
+      const rows=[];
+      for(let offset=0;;offset+=200) {
+        const page=await checked(client.from('subjects').select('id,name')
+          .eq('owner_id',owner).order('name').range(offset,offset+199));
+        rows.push(...page);
+        if(page.length<200) return rows;
+      }
+    },
+    subjectCreate(name) { return checked(client.from('subjects').insert({name}).select('id').single()); },
+    subjectRename(id,name) { return checked(client.from('subjects').update({name}).eq('owner_id',owner).eq('id',id).select('id').single()); },
+    subjectDelete(id) { return checked(client.from('subjects').delete().eq('owner_id',owner).eq('id',id).select('id').single()); },
     async list() {
       const rows = [];
       for (let start=0; ; start+=200) {
