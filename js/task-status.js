@@ -1,11 +1,11 @@
-import { toggleTask } from "./storage.js";
-
-export function setupTaskStatus(onDataChanged) {
-  const list = document.querySelector("#taskList");
-  list.addEventListener("click", (event) => {
-    const button = event.target.closest("button[data-task-id]");
-    if (!button) return;
-    const updated = toggleTask(button.dataset.taskId);
-    if (updated) onDataChanged();
+import { getTasks } from './storage.js';
+export function setupTaskStatus(run, save) {
+document.getElementById('taskList').onclick = event => {
+  const id = event.target.closest('button[data-task-id]')?.dataset.taskId;
+  if (!id) return;
+  run(async()=>{
+    const task = getTasks().find(t=>t.id===id);
+    await save(connection=>connection.update(id,{completed:!task.completed}));
   });
+};
 }
