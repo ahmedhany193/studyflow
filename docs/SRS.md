@@ -1,7 +1,7 @@
 # StudyFlow | Software Requirements Specification
 
-CSCI313 · Phase 2 · Review draft 0.1 · Issue #18  
-Owner Ahmed Hany · Reviewer Omar Mohsen · Baseline b6a5e33
+CSCI313 · Phase 2 · Review draft 0.2 · Issue #18  
+Owner Ahmed Hany · Reviewer Omar Mohsen
 
 ## 1. Introduction
 Students managing several subjects need a reliable way to record deadlines and distinguish urgent work from completed tasks. This document defines the release acceptance baseline. Phase 2 requirements describe intended behavior and do not certify implementation or test results.
@@ -110,3 +110,7 @@ Planned verification cases for #27. These case IDs identify expected tests, not 
 - Maintain the backlog, milestone summaries and actual Scrum notes in the repository (#20). Publish technical documentation and a verified live link (#19).
 - Verify the automated release and live application (#29, #30). Each member must attend and explain their own work and contributions.
 - Review this draft with the team and merge the approved SRS through a dedicated PR. Keep #18 open until the final implementation review is complete.
+
+
+## 16. Delivery review — 23 December 2026
+Notes and subject management were merged in #42/#43. Search, filters, priority and weekly reporting were merged in #36–#39. The locally retrieved main passed 36 automated tests. These results do not establish cloud isolation, live hosting or every acceptance criterion. Export/import and full verification are supplied as remaining delivery changes. The requirements remain the acceptance baseline until those checks pass.
