@@ -1,10 +1,10 @@
 import { getTasks } from "./storage.js";
 import { sortByDeadline, statusLabel } from "./task-utils.js";
 
-export function renderTaskList() {
+export function renderTaskList(rows=getTasks(),decorators=[]) {
   const list = document.querySelector("#taskList");
   list.replaceChildren();
-  const tasks = sortByDeadline(getTasks());
+  const tasks = sortByDeadline(rows);
 
   if (tasks.length === 0) {
     const empty = document.createElement("p");
@@ -29,6 +29,8 @@ export function renderTaskList() {
     button.dataset.taskId = task.id;
     button.textContent = task.completed ? "Reopen" : "Mark Completed";
     card.append(title, meta, badge, button);
+    for (const decorate of decorators) decorate(card,task);
     list.append(card);
   }
 }
+

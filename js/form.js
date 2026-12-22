@@ -1,33 +1,15 @@
-import { validateTask } from "./validation.js";
-import { addTask } from "./storage.js";
-
-export function setupForm(onDataChanged) {
-  const form = document.querySelector("#taskForm");
-  const message = document.querySelector("#formMessage");
-
-  form.addEventListener("submit", (event) => {
+import {buildTask} from './edit-delete.js';
+export function setupForm(ctx) {
+  const {form,run,save}=ctx;
+  form.onsubmit=event=>{
     event.preventDefault();
-    const data = {
-      title: document.querySelector("#taskTitle").value,
-      subject: document.querySelector("#taskSubject").value,
-      dueDate: document.querySelector("#taskDate").value
-    };
-    const result = validateTask(data);
-    if (!result.ok) {
-      message.textContent = result.error;
-      message.className = "message error";
-      return;
-    }
-
-    const task = {
-      id: String(Date.now()) + "-" + Math.random().toString(16).slice(2),
-      ...result.value,
-      completed: false
-    };
-    addTask(task);
-    form.reset();
-    message.textContent = "Assignment saved successfully!";
-    message.className = "message success";
-    onDataChanged();
-  });
+    run(async()=>{
+      const fields=Object.fromEntries(new FormData(form));
+      const extras=Object.assign({},...ctx.extra.map(fn=>fn(fields)));
+      const item=buildTask(fields,ctx.editId??crypto.randomUUID(),extras);
+      await save(conn=>conn.rpc('save_assignment',{item,editing:ctx.editId!==null}));
+      form.reset();
+      return 'Assignment saved.';
+    });
+  };
 }
