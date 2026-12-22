@@ -4,6 +4,7 @@ import {search} from './search.js';
 import {filters} from './filters.js';
 import {weekly} from './weekly-dashboard.js';
 import {notes} from './notes.js';
+import {subjects} from './subjects.js';
 
 export function install(ctx) {
   editingTools(ctx);
@@ -12,4 +13,5 @@ export function install(ctx) {
   filters(ctx);
   weekly(ctx);
   notes(ctx);
+  subjects(ctx);
 }
