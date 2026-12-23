@@ -1,0 +1,55 @@
+Preparation environment, 23 December 2026. Isolated combined delivery based on main through PR #43.
+
+> studyflow@1.0.0 test
+> node --test tests/*.test.js
+
+✔ counts total, completed and pending tasks (1.946792ms)
+✔ shows zero when there are no tasks (0.255118ms)
+✔ round trip strips ownership (2.005979ms)
+✔ invalid backups (0.703641ms)
+✔ cancel invokes no write (0.278121ms)
+✔ failed restore propagates (0.532378ms)
+✔ migration preserves old fields and ignores supplied owner (3.082844ms)
+✔ missing legacy key produces an empty list (0.340534ms)
+✔ one bad row rejects the whole batch (1.780196ms)
+✔ inserts use a single RPC and return actual count (0.45272ms)
+✔ database errors propagate to UI (0.441594ms)
+✔ owner reassignment is rejected by client (0.22986ms)
+✔ read maps SQL rows to existing assignment cards (0.35077ms)
+✔ edit preserves ID and leaves completion to SQL (2.129733ms)
+✔ reject invalid edit (0.427523ms)
+✔ delete cancellation and confirmation (0.343128ms)
+✔ matches all criteria (1.130484ms)
+✔ any mismatch excludes task (0.318702ms)
+✔ reset (0.139927ms)
+✔ migration to edit to backup to weekly summary (3.572289ms)
+✔ length boundaries and leap dates (0.435004ms)
+✔ empty and length boundary (2.730663ms)
+✔ reject long notes (0.475984ms)
+✔ preserve literal markup (0.682661ms)
+✔ default and supported levels (1.014722ms)
+✔ reject invalid level (0.279964ms)
+✔ case insensitive partial matches (1.611395ms)
+✔ old records and no results (0.515143ms)
+✔ loads the server snapshot for rendering (1.325042ms)
+✔ shows the refreshed completion status and clears on logout (0.989074ms)
+✔ malformed legacy data is rejected before migration (0.689892ms)
+✔ case insensitive duplicate (2.977498ms)
+✔ rename same subject (0.223191ms)
+✔ invalid lengths (0.187467ms)
+✔ sorts tasks by deadline without changing input (8.262482ms)
+✔ shows correct status labels (0.206396ms)
+✔ accepts a valid assignment (0.811031ms)
+✔ rejects an empty title (0.118175ms)
+✔ rejects an impossible date (0.219315ms)
+✔ Friday across year and empty week (2.001964ms)
+✔ Saturday starts week (0.499379ms)
+✔ exclude completed and today from overdue, sort ties (9.208603ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 426.620619
