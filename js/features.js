@@ -6,6 +6,8 @@ import {weekly} from './weekly-dashboard.js';
 import {notes} from './notes.js';
 import {subjects} from './subjects.js';
 
+import {transfer} from './data-transfer.js';
+
 export function install(ctx) {
   editingTools(ctx);
   priority(ctx);
@@ -14,4 +16,5 @@ export function install(ctx) {
   weekly(ctx);
   notes(ctx);
   subjects(ctx);
+  transfer(ctx);
 }
