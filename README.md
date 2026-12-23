@@ -2,7 +2,7 @@
 A personal assignment planner built with HTML, CSS, JavaScript, Supabase Auth and PostgreSQL.
 
 ## Features
-Account access, assignment creation and completion, editing/deletion, notes, subjects, priority, search, combined filters, weekly deadlines and overdue tracking. The accompanying delivery includes JSON export/import, which requires database/16-restore.sql before use.
+Account access, assignment creation and completion, editing/deletion, notes, subjects, priority, search, combined filters, weekly deadlines and overdue tracking. JSON export/import is included, which requires database/16-restore.sql before use.
 
 ## Local setup
 1. Use Node.js 22 for the test suite and Python 3 for the local server.
@@ -24,7 +24,7 @@ The published URL has not been verified in this preparation environment. Obtain 
 | Member | Features and responsibilities | Merged implementation evidence |
 |---|---|---|
 | Ahmed Hany | Notes, subjects, requirements, Agile and architecture | #42, #43, #31, #32 |
-| Omar Mohsen | Database, edit/delete, export/import, class model and testing | #34, #35, #40; export/import pending integration |
+| Omar Mohsen | Database, edit/delete, export/import, class model and testing | #34, #35, #40; export/import delivered in #51 |
 | Shorouk | Search, filters, use cases and activities | #37, #38 |
 | Mariam | Priority, weekly dashboard, sequence model and CI/deployment | #36, #39, #41, #33 |
 
