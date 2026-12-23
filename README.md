@@ -103,7 +103,7 @@ If the planner loads but saving or restoring reports a missing function, verify 
 - [Requirements and scope](docs/SRS.md) · [Technical guide](docs/Technical-Documentation.md) · [Database setup](docs/Database.md)
 - [System architecture](docs/System-Architecture.md) · [Components](docs/diagrams/Component-Diagram.svg) · [Deployment model](docs/diagrams/Deployment-Diagram.svg)
 - [Use cases](docs/diagrams/Use-Case-Description.md) · [Activities](docs/diagrams/Activity-Description.md) · [Classes](docs/diagrams/Class-Description.md) · [Sequences](docs/diagrams/Sequence-Description.md)
-- [Product backlog](docs/agile/Product-Backlog.md) · [Milestones](docs/agile/Milestones.md) · [Progress log](docs/agile/Progress-Log.md) · [CI/CD](docs/CI-CD.md)
+- [Product backlog](docs/agile/Product-Backlog.md) · [Milestones](docs/agile/Milestones.md) · [Scrum review](docs/agile/Meeting-Notes/2026-12-23-Review.md) · [Progress log](docs/agile/Progress-Log.md) · [CI/CD](docs/CI-CD.md)
 
 ## Team and GitHub workflow
 

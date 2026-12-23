@@ -18,3 +18,8 @@ Use case and activity diagrams, architecture, export/import, comprehensive verif
 
 ## 23 December 2026 delivery update
 Use case, activity, architecture, deployment procedure and technical documentation were delivered through PRs #46–#50. Export/import code was merged in #51. Cross-module verification is tracked in #52. These uploads used Ahmed’s connected account and do not represent new commits authored by teammates. Cloud SQL, live hosting, real browser account checks and meeting evidence remain unverified.
+
+
+## Current review
+
+See [the 23 December Scrum review](Meeting-Notes/2026-12-23-Review.md) for the latest evidence. The historical notes above describe their observation time. Run 51278725260 successfully deployed the site. The later main update in run 51308554773 passed tests but failed deployment. Final cloud and browser checks remain pending.

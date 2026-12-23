@@ -1,8 +1,17 @@
-# Sprint 02 delivery review and remaining scope
-Goal: discovery, recovery, reporting and verified delivery.
-Delivered PRs: #37 search, #38 filters, #39 weekly dashboard, #40 class diagram, #41 sequence diagrams, #33 CI workflow.
-Pending integration or final verification: #16, #19, #21, #22, #26, #27, #29 and #30.
-Owners: Shorouk owns #21/#22, Ahmed #19/#26, Mariam #29/#30, Omar #16/#24 and coordination of #27.
-Dependencies: integrate export/import before its final live verification; run the complete suite after the final feature; then verify the published revision and update the documentation.
-Observed delivery problems reported by the team: merge conflicts, copying directories into incorrect locations, and a missing save_assignment RPC. The team later reported that saving worked after correction.
-Actual sprint dates, capacity and meetings are not available. This is a reconstructed delivery review, not a meeting transcript.
+# Sprint 02 — delivery review
+
+Goal — Discovery, recovery, reporting and verified delivery.
+
+| Scope | Delivered evidence | Remaining acceptance |
+| --- | --- | --- |
+| Search and filtering | PR #37, #38 | Combined browser paths |
+| Weekly reporting | PR #39 | Browser date-boundary checks |
+| JSON transfer | PR #51 | Confirm restore SQL and live round trip |
+| UML and architecture | PR #40, #41, #46, #47, #48 | Final implemented-flow comparison |
+| Technical documentation | PR #50, #54, #55 | Final acceptance evidence and screenshots |
+| Test suite | PR #52, recorded 42 passing tests | Cloud and browser cases |
+| Hosting | Successful main deploy in run 51278725260 | Latest update deploy failed in run 51308554773 |
+
+See the [prepared Scrum review](Meeting-Notes/2026-12-23-Review.md) for member-level evidence and follow-up ownership.
+
+Actual sprint start/end dates, capacity and meeting attendance were not supplied. Merge dates are documented in the progress history.
