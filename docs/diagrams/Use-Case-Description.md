@@ -1,0 +1,2 @@
+# Use cases · #21
+The student registers or signs in. The remaining operations require a student session. Each association connects the student to one planner goal. The shared line collects the associations for readability. Sign-out clears personal views. Supabase Auth verifies identity and database policies check ownership. A student cannot manage other accounts. See [diagram](Use-Case-Diagram.svg) and [requirements](../SRS.md).
