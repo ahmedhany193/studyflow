@@ -4,7 +4,7 @@
 
 StudyFlow helps students decide what to work on next. A student can see upcoming deadlines, find an assignment by a phrase in its notes, and check how much of the week's work is complete.
 
-**Live application:** Publication is pending verification. Follow the [Pages release](https://github.com/ahmedhany193/studyflow/actions/workflows/ci.yml) and [hosting issue #30](https://github.com/ahmedhany193/studyflow/issues/30) for the deployment status. The [recorded main run](https://github.com/ahmedhany193/studyflow/actions/runs/51275373404) passed tests and skipped deployment.
+**[Open StudyFlow](https://ahmedhany193.github.io/studyflow/)** · [GitHub Actions run #94](https://github.com/ahmedhany193/studyflow/actions/runs/51278389216) passed tests and deployed the site to GitHub Pages. See the [deployment log](docs/Deployment.md) for remaining live checks.
 
 ## Features
 
