@@ -1,11 +1,39 @@
-# Scrum meeting — YYYY-MM-DD
-Copy per real meeting. Replace prompts before committing an actual record.
-- Time, location and facilitator:
-- Attendees and absences:
-- Sprint goal:
-| Participant | Completed since last meeting | Next task | Blocker | Issue / PR |
-| 23/12/26 |
+# Scrum meeting record
 
-- Decisions and reasons: complete the project
-- Actions, named owner and due date: 23/12
-- Next check-in: with the DR
+Copy this template for a meeting that actually takes place. Replace the unrecorded fields with observed details and retain pending items when unknown.
+
+| Field | Value |
+| --- | --- |
+| Meeting date and time | Not recorded |
+| Location or communication channel | Not recorded |
+| Facilitator | Not recorded |
+| Attendees | Not confirmed |
+| Absences | Not confirmed |
+| Sprint goal | Not recorded |
+
+## Progress
+
+| Participant | Completed work | Next work | Blocker | Issue / PR evidence |
+| --- | --- | --- | --- | --- |
+| Ahmed Hany | Not recorded | Not recorded | Not recorded | Not recorded |
+| Shorouk | Not recorded | Not recorded | Not recorded | Not recorded |
+| Mariam | Not recorded | Not recorded | Not recorded | Not recorded |
+| Omar Mohsen | Not recorded | Not recorded | Not recorded | Not recorded |
+
+## Decisions
+
+| Decision made in this meeting | Reason | Participants confirming it |
+| --- | --- | --- |
+| Not recorded | Not recorded | Not recorded |
+
+## Actions
+
+| Action | Owner | Agreed due date | Completion evidence |
+| --- | --- | --- | --- |
+| Not recorded | Not recorded | Not recorded | Not recorded |
+
+## Next checkpoint
+
+Not recorded.
+
+For the repository-backed progress summary, see [the prepared review](2026-12-23-Review.md).
